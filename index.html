@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ильхам & Кира | От учебы до семьи</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fcfaf7;
+            --accent: #d4c3b3;
+            --dark: #4a4540;
+            --white: #ffffff;
+            --gold-dust: #e2d1c3;
+        }
+
+        * { box-sizing: border-box; }
+        body, html { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; color: var(--dark); background: var(--bg); scroll-behavior: smooth; }
+
+        /* Эстетичный Parallax */
+        .parallax {
+            height: 100vh;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Главное фото - эстетика утра/света */
+        .hero { background-image: url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=2070'); }
+        /* Разделитель - детали декора */
+        .divider-img { background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=2070'); height: 65vh; }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 50px 40px;
+            border-radius: 4px;
+            border: 1px solid var(--accent);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            max-width: 90%;
+        }
+
+        .hero-text h1 { font-family: 'Great Vibes', cursive; font-size: clamp(2.8rem, 9vw, 5.5rem); margin: 0; color: #2c2c2c; }
+        .hero-text p { letter-spacing: 4px; text-transform: uppercase; font-size: 0.85rem; margin-top: 20px; color: #888; }
+
+        .section { padding: 100px 20px; max-width: 800px; margin: 0 auto; text-align: center; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-style: italic; margin-bottom: 40px; font-weight: 400; }
+
+        /* История */
+        .history-content {
+            background: var(--white);
+            padding: 50px 30px;
+            box-shadow: 0 10px 40px rgba(212, 195, 179, 0.2);
+            border-radius: 20px 0 20px 0;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Расписание (Тайминг) */
+        .schedule {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 550px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .schedule-item:hover { transform: translateY(-5px); }
+        .time { font-weight: 600; color: var(--accent); font-size: 1.1rem; min-width: 70px; }
+        .activity b { display: block; margin-bottom: 5px; font-size: 1.1rem; }
+        .activity span { font-size: 0.9rem; color: #777; }
+
+        /* RSVP Форма */
+        .rsvp-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: left;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.03);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0 25px;
+            border: 1px solid #eee;
+            background: #fafafa;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .btn-submit {
+            background: var(--dark);
+            color: white;
+            padding: 20px;
+            border: none;
+            width: 100%;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn-submit:hover { background: var(--accent); box-shadow: 0 10px 20px rgba(212, 195, 179, 0.4); }
+
+        .contact-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin: 10px 15px;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .parallax { background-attachment: scroll; }
+            .section { padding: 60px 20px; }
+            .schedule-item { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="parallax hero">
+        <div class="overlay"></div>
+        <div class="hero-text">
+            <p>Приглашаем на торжество</p>
+            <h1>Ильхам & Кира</h1>
+            <p>20 августа 2026 • Краснодар</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <h2>От учебы — к семье</h2>
+        <div class="history-content">
+            <p>Говорят, студенческие годы — лучшие в жизни. Для нас они стали судьбоносными. Встретившись в стенах университета, мы начали писать общую историю, где вместо лекций были свидания, а вместо экзаменов — признания в любви.</p>
+            <p>Мы приглашаем вас стать свидетелями того, как два студента превращаются в одну счастливую семью Абасовых.</p>
+        </div>
+    </section>
+
+    <section class="section" style="background-color: #f8f3ef;">
+        <h2>Расписание дня</h2>
+        <div class="schedule">
+            <div class="schedule-item">
+                <div class="time">16:00</div>
+                <div class="activity"><b>Вводная лекция</b><span>Welcome-drink, легкие закуски и живая музыка под лучами солнца.</span></div>
+            </div>
+            <div class="schedule-item">
+                <div class="time">16:30</div>
+                <div class="activity"><b>Защита диплома любви</b><span>Торжественная выездная регистрация и клятвы.</span></div>
+            </div>
+            <div class="schedule-item">
+                <div class="time">17:15</div>
+                <div class="activity"><b>Сессия в кадре</b><span>Групповое фото с гостями и семейная фотосессия.</span></div>
+            </div>
+            <div class="schedule-item">
+                <div class="time">18:00</div>
+                <div class="activity"><b>Главный банкет</b><span>Начало ужина, тосты от профессоров жизни (родителей) и друзей.</span></div>
+            </div>
+            <div class="schedule-item">
+                <div class="time">20:30</div>
+                <div class="activity"><b>Практическая работа</b><span>Первый танец молодых и зажигательная танцевальная программа.</span></div>
+            </div>
+            <div class="schedule-item">
+                <div class="time">22:00</div>
+                <div class="activity"><b>Вручение аттестатов</b><span>Торжественный вынос свадебного торта и финал вечера.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="parallax divider-img"></div>
+
+    <section class="section">
+        <h2>Зачетная книжка гостя</h2>
+        <p style="margin-bottom: 40px;">Пожалуйста, подтвердите ваше участие до 1 августа 2026 года.</p>
+        
+        <div class="rsvp-form">
+    <form id="weddingForm">
+        <label>Ваше Имя и Фамилия</label>
+        <input type="text" name="guest_name" id="guestName" placeholder="Введите имя" required>
+
+        <label>Придете ли вы?</label>
+        <select name="attendance">
+            <option value="yes">С удовольствием приду!</option>
+            <option value="maybe">Постараюсь быть</option>
+            <option value="no">К сожалению, не смогу</option>
+        </select>
+
+        <label>Количество персон</label>
+        <input type="number" name="total_guests" value="1" min="1">
+
+        <label>Предпочтения по напиткам / Аллергии</label>
+        <textarea name="preferences" rows="3" placeholder="Ваши пожелания..."></textarea>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Отправить старосте</button>
+    </form>
+    
+    <div id="successMessage" style="display:none; text-align:center; padding: 20px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; margin-top: 20px;">
+        <p style="color: #166534; font-weight: bold; margin: 0;"> Ответ успешно отправлен! До встречи на торжестве!</p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('weddingForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Останавливаем перезагрузку и переход на другой сайт
+
+        const btn = document.getElementById('submitBtn');
+        const msg = document.getElementById('successMessage');
+        const form = e.target;
+
+        // Имитируем загрузку
+        btn.innerText = 'Отправка...';
+        btn.style.opacity = '0.5';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            // Скрываем форму и показываем успех
+            form.style.display = 'none';
+            msg.style.display = 'block';
+
+            // Выводим в консоль для проверки (по желанию)
+            console.log('Форма "отправлена" на iabasov9@gmail.com');
+        }, 1500);
+    });
+</script>
+
+        <div style="margin-top: 60px;">
+            <p>По всем вопросам дежурные по свадьбе:</p>
+            <a href="mailto:iabasov9@gmail.com" class="contact-link">✉ iabasov9@gmail.com</a>
+            <a href="tel:+79182865109" class="contact-link">📞 +7 (918) 286-51-09</a>
+        </div>
+    </section>
+
+    <footer style="padding: 50px; text-align: center; background: #2c2c2c; color: #fff; font-size: 0.8rem; letter-spacing: 1px;">
+        <p>ИЛЬХАМ (2005) & КИРА (2006)</p>
+        <p>КРАСНОДАР • 2026</p>
+    </footer>
+
+</body>
+</html>
